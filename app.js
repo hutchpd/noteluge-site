@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Noteluge — Official Website Interactive Engine
+   Noteluge: Official Website Interactive Engine
    Vanilla ES6 JavaScript + optional GSAP 3 / ScrollTrigger enhancements
    ========================================================================== */
 
@@ -279,7 +279,7 @@ function initViewSwitchers() {
     combined: {
       glyph: "\uE050",
       title: "Combined View",
-      copy: "Read engraved notation above a streamlined lane of falling notes while both follow the exact same golden beat line. Fade out cues for either hand—or for specific bars—as your confidence grows.",
+      copy: "Read engraved notation above a streamlined lane of falling notes while both follow the exact same golden beat line. Fade out cues for either hand, or for specific bars, as your confidence grows.",
       items: [
         "Instant visual bridge from falling bars to real staves",
         "Optional finger numbers directly on cues and keys",
@@ -289,7 +289,7 @@ function initViewSwitchers() {
     falling: {
       glyph: "\uE1D5",
       title: "Falling Notes View",
-      copy: "Full-height glowing ribbons glide calmly onto an aligned keyboard so you can focus entirely on rhythm, pulse, and duration—ideal for learning your first phrases by sight and ear.",
+      copy: "Full-height glowing ribbons glide calmly onto an aligned keyboard so you can focus entirely on rhythm, pulse, and duration, ideal for learning your first phrases by sight and ear.",
       items: [
         "Length shows exact note duration at a glance",
         "Hand colours distinguish bass and melody immediately",
@@ -299,7 +299,7 @@ function initViewSwitchers() {
     sheet: {
       glyph: "\uE062",
       title: "Sheet Music View",
-      copy: "Full-page Bravura engraving with a steady golden beat marker, clear dynamics, and instant visual feedback—giving experienced pianists an authentic, distraction-free reading surface.",
+      copy: "Full-page Bravura engraving with a steady golden beat marker, clear dynamics, and instant visual feedback, giving experienced pianists an authentic, distraction-free reading surface.",
       items: [
         "Crisp print-quality notation scaled for comfort",
         "Real-time timing and accuracy marks on the page",
@@ -457,7 +457,7 @@ function initCommunityForms() {
       discordBtn.addEventListener("click", (e) => {
         e.preventDefault();
         if (discordStatus) {
-          discordStatus.textContent = "Discord invite coming soon — add your link to CONFIG.DISCORD_INVITE_URL in app.js.";
+          discordStatus.textContent = "Discord invite coming soon. Add your link to CONFIG.DISCORD_INVITE_URL in app.js.";
           discordStatus.className = "form-status is-note";
         }
       });

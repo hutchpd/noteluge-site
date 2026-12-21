@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Noteluge — Official Website Stylesheet
+   Noteluge: Official Website Stylesheet
    ========================================================================== */
 
 @font-face {
@@ -1653,7 +1653,7 @@ input {
   }
 }
 
-/* Reduced Motion — honoring Noteluge's own comfort philosophy */
+/* Reduced Motion: honoring Noteluge's own comfort philosophy */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
