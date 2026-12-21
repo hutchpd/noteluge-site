@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noteluge — A piano, and somewhere beautiful to play it</title>
+  <meta
+    name="description"
+    content="Plug in a real piano, choose a piece you love, and play it somewhere beautiful. Noteluge pairs falling notes, engraved sheet music, and ten handcrafted worlds with real-time musical feedback."
+  />
+  <meta property="og:title" content="Noteluge — A piano, and somewhere beautiful to play it" />
+  <meta
+    property="og:description"
+    content="Plug in a real piano, choose a piece you love, and play it somewhere beautiful."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/hero-jetty.webp" />
+  <meta name="theme-color" content="#040914" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg" />
+  <link rel="preload" href="assets/fonts/SourceSerif4-Italic.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/SourceSerif4.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/SourceSans3.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Sticky Nocturne Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#hero" aria-label="Noteluge Home">
+        <span class="brand-word">Noteluge</span>
+        <svg class="brand-mark-svg" viewBox="0 0 180 34" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="navWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F1C57A" stop-opacity="0" />
+              <stop offset="28%" stop-color="#F1C57A" stop-opacity="0.95" />
+              <stop offset="76%" stop-color="#FFEDC7" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#F1C57A" stop-opacity="0.7" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M4 22 C44 27, 88 26, 128 10 C138 6, 146 5, 152 4"
+            fill="none"
+            stroke="url(#navWaveGrad)"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <g class="brand-note note-1">
+            <line x1="146" y1="20" x2="146" y2="3" stroke="#F1C57A" stroke-width="1.4" stroke-opacity="0.65" />
+            <circle cx="146" cy="21" r="2.8" fill="#F1C57A" />
+          </g>
+          <g class="brand-note note-2">
+            <line x1="158" y1="15" x2="158" y2="0" stroke="#F1C57A" stroke-width="1.3" stroke-opacity="0.55" />
+            <circle cx="158" cy="16" r="2.5" fill="#F1C57A" />
+          </g>
+          <g class="brand-note note-3">
+            <line x1="170" y1="9" x2="170" y2="-4" stroke="#FFEDC7" stroke-width="1.2" stroke-opacity="0.45" />
+            <circle cx="170" cy="10" r="2.2" fill="#FFEDC7" />
+          </g>
+        </svg>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <a href="#trailer" class="nav-link">Trailer</a>
+        <a href="#views" class="nav-link">Three Views</a>
+        <a href="#worlds" class="nav-link">Worlds</a>
+        <a href="#learn" class="nav-link">Learn</a>
+        <a href="#crescendrop" class="nav-link">Crescendrop</a>
+        <a href="#community" class="nav-link">Community</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Full-Bleed Parallax Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/img/hero-jetty.webp"
+          alt="A grand piano bathed in lantern light on a quiet moonlit jetty overlooking calm alpine water"
+          class="hero-bg-img"
+          id="hero-bg-img"
+          width="2200"
+          height="1238"
+          fetchpriority="high"
+        />
+        <div class="hero-vignette"></div>
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Findon Software presents</p>
+
+        <div class="hero-wordmark-wrap">
+          <h1 class="hero-title">Noteluge</h1>
+          <svg class="hero-wave" viewBox="0 0 640 48" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="heroWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F1C57A" stop-opacity="0" />
+                <stop offset="22%" stop-color="#F1C57A" stop-opacity="0.92" />
+                <stop offset="50%" stop-color="#FFEDC7" stop-opacity="1" />
+                <stop offset="78%" stop-color="#F1C57A" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#F1C57A" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              id="hero-wave-path"
+              d="M12 28 C120 12, 210 42, 320 26 C430 10, 520 38, 628 22"
+              fill="none"
+              stroke="url(#heroWaveGrad)"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <p class="hero-tagline">A piano, and somewhere beautiful to play it</p>
+        <p class="hero-pitch">
+          Plug in a real USB MIDI piano, choose a piece you love, and play it somewhere
+          unforgettable—from your very first notes to full concert scores.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#trailer" class="btn btn-primary nl-frame">
+            <span class="btn-glyph" aria-hidden="true">&#9654;</span>
+            Watch the Trailer
+          </a>
+          <a href="#community" class="btn btn-secondary">
+            Join the Community
+          </a>
+        </div>
+      </div>
+
+      <a href="#trailer" class="hero-scroll-cue" aria-label="Scroll to Watch the Trailer">
+        <span class="scroll-cue-text">Explore</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <svg class="scroll-cue-diamond" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M9 0 L11.6 6.4 L18 9 L11.6 11.6 L9 18 L6.4 11.6 L0 9 L6.4 6.4 Z" fill="#F1C57A" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- Responsive 16:9 YouTube Trailer Section -->
+    <section class="section trailer-section" id="trailer" aria-labelledby="trailer-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="ornament" aria-hidden="true">
+            <span class="ornament-line left"></span>
+            <svg viewBox="0 0 18 18"><path d="M9 0 L11.5 6.5 L18 9 L11.5 11.5 L9 18 L6.5 11.5 L0 9 L6.5 6.5 Z" fill="#F1C57A" /></svg>
+            <span class="ornament-line right"></span>
+          </div>
+          <h2 class="section-title" id="trailer-heading">Watch the Trailer</h2>
+          <p class="section-subtitle">
+            Real-time worlds, responsive notation, and a living grand piano—captured straight from Noteluge.
+          </p>
+        </div>
+
+        <!--
+          YouTube trailer is wired to CONFIG.YOUTUBE_VIDEO_ID ("MaG91CF5e4k", https://youtu.be/MaG91CF5e4k)
+          in app.js. Clicking Play loads the privacy-enhanced youtube-nocookie.com embed.
+        -->
+        <div class="trailer-frame nl-frame">
+          <div class="video-stage" id="video-stage">
+            <div class="video-poster" id="video-poster">
+              <img
+                src="assets/img/screen-clair.webp"
+                alt="Clair de lune gameplay in Noteluge over a moonlit alpine lake with falling notes and sheet music"
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+              <div class="video-poster-scrim"></div>
+              <button
+                type="button"
+                class="play-medallion"
+                id="trailer-play-btn"
+                aria-label="Play Noteluge trailer"
+              >
+                <span class="play-ring" aria-hidden="true"></span>
+                <span class="play-core" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="30" height="30">
+                    <path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="#040914" />
+                  </svg>
+                </span>
+              </button>
+              <div class="video-caption-bar">
+                <span class="video-badge">Official Trailer &middot; 16:9</span>
+                <span class="video-title-meta">Noteluge — Official Gameplay Reveal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Views, One Musical Clock -->
+    <section class="section views-section" id="views" aria-labelledby="views-heading">
+      <span class="bravura-watermark views-clef" aria-hidden="true">&#xE050;</span>
+      <div class="container">
+        <div class="section-header">
+          <div class="ornament" aria-hidden="true">
+            <span class="ornament-line left"></span>
+            <svg viewBox="0 0 18 18"><path d="M9 0 L11.5 6.5 L18 9 L11.5 11.5 L9 18 L6.5 11.5 L0 9 L6.5 6.5 Z" fill="#F1C57A" /></svg>
+            <span class="ornament-line right"></span>
+          </div>
+          <h2 class="section-title" id="views-heading">Three Views, One Musical Clock</h2>
+          <p class="section-subtitle">
+            Switch freely between falling notes, engraved notation, or both together without ever losing your bar, beat, or tempo.
+          </p>
+        </div>
+
+        <div class="views-tabs" role="tablist" aria-label="Display mode selector">
+          <button type="button" class="view-tab is-active" role="tab" aria-selected="true" data-view="combined">
+            Combined
+          </button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="falling">
+            Falling Notes
+          </button>
+          <button type="button" class="view-tab" role="tab" aria-selected="false" data-view="sheet">
+            Sheet Music
+          </button>
+        </div>
+
+        <div class="views-layout">
+          <div class="views-media-frame nl-frame">
+            <div class="views-aspect">
+              <img
+                src="assets/img/view-combined.webp"
+                alt="Noteluge Combined view showing engraved sheet music above falling notes on Moonlight Sonata"
+                class="view-shot is-active"
+                data-view-img="combined"
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+              <img
+                src="assets/img/view-falling.webp"
+                alt="Noteluge Falling Notes view descending cleanly onto the aligned piano keyboard"
+                class="view-shot"
+                data-view-img="falling"
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+              <img
+                src="assets/img/view-sheet.webp"
+                alt="Noteluge Sheet Music view with crisp Bravura engraving and a moving golden beat line"
+                class="view-shot"
+                data-view-img="sheet"
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+            </div>
+          </div>
+
+          <aside class="views-info-panel nl-frame">
+            <div class="views-glyph" id="view-glyph" aria-hidden="true">&#xE050;</div>
+            <h3 class="views-info-title" id="view-info-title">Combined View</h3>
+            <p class="views-info-copy" id="view-info-copy">
+              Read engraved notation above a streamlined lane of falling notes while both follow the exact same golden beat line. Fade out cues for either hand—or for specific bars—as your confidence grows.
+            </p>
+
+            <ul class="views-detail-list" id="view-detail-list">
+              <li>Instant visual bridge from falling bars to real staves</li>
+              <li>Optional finger numbers directly on cues and keys</li>
+              <li>Fade hints gradually to build genuine sight-reading</li>
+            </ul>
+
+            <div class="hand-legend">
+              <div class="hand-legend-row">
+                <span class="swatch swatch-left" aria-hidden="true"></span>
+                <div>
+                  <strong>Left Hand</strong>
+                  <span>Bass &amp; accompaniment in luminous seafoam teal</span>
+                </div>
+              </div>
+              <div class="hand-legend-row">
+                <span class="swatch swatch-right" aria-hidden="true"></span>
+                <div>
+                  <strong>Right Hand</strong>
+                  <span>Melody &amp; upper voice in warm lantern amber</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ten Handcrafted Places to Play -->
+    <section class="section worlds-section" id="worlds" aria-labelledby="worlds-heading">
+      <div class="worlds-aura" id="worlds-aura" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <div class="ornament" aria-hidden="true">
+            <span class="ornament-line left"></span>
+            <svg viewBox="0 0 18 18"><path d="M9 0 L11.5 6.5 L18 9 L11.5 11.5 L9 18 L6.5 11.5 L0 9 L6.5 6.5 Z" fill="#F1C57A" /></svg>
+            <span class="ornament-line right"></span>
+          </div>
+          <h2 class="section-title" id="worlds-heading">Ten Handcrafted Places to Play</h2>
+          <p class="section-subtitle">
+            Every piece lives in a real-time 3D scene that breathes, glows, and moves in time with your music. Select any world to inspect it closer.
+          </p>
+        </div>
+
+        <div class="worlds-grid" id="worlds-grid">
+          <article class="world-card" tabindex="0" role="button" aria-label="View Moonlit Lake" data-index="0" data-accent="rgba(96, 138, 224, 0.28)" data-title="Moonlit Lake" data-piece="Beethoven · Moonlight Sonata" data-desc="A quiet alpine jetty beneath a rising moon. Ripples widen with the triplets while warm lantern light glows across weathered timber.">
+            <img src="assets/img/world-moonlit-lake.webp" alt="Moonlit Lake scene with moon rising over alpine peaks" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Moonlit Lake</h3>
+              <p>Beethoven &middot; Moonlight Sonata</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View Rainy Lake" data-index="1" data-accent="rgba(110, 150, 175, 0.28)" data-title="Rainy Lake" data-piece="Chopin · Waltz Op. 64 No. 2" data-desc="Sheltered beneath timber eaves as silver rain falls over dark water and a hanging lantern reflects across wet floorboards.">
+            <img src="assets/img/world-rainy-lake.webp" alt="Rainy Lake covered shelter with falling rain and lantern reflections" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Rainy Lake</h3>
+              <p>Chopin &middot; Waltz Op. 64 No. 2</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View Dawn Lake" data-index="2" data-accent="rgba(224, 148, 168, 0.28)" data-title="Dawn Lake" data-piece="Findon Software · First Light" data-desc="Rose-gold clouds lift over quiet pine shores as the first warm sunbeams shimmer down the centre of the lake.">
+            <img src="assets/img/world-dawn-lake.webp" alt="Dawn Lake scene with pink sunrise and jetty lantern" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Dawn Lake</h3>
+              <p>Findon Software &middot; First Light</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View Morning Cloister" data-index="3" data-accent="rgba(225, 190, 130, 0.28)" data-title="Morning Cloister" data-piece="Bach · Prelude in C" data-desc="Sun-drenched stone arches overlooking a hillside town, casting long rhythmic shadows across terracotta flagstones.">
+            <img src="assets/img/world-morning-cloister.webp" alt="Morning Cloister stone arches overlooking sunlit hills" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Morning Cloister</h3>
+              <p>Bach &middot; Prelude in C</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View Golden Hills" data-index="4" data-accent="rgba(235, 168, 86, 0.30)" data-title="Golden Hills" data-piece="Beethoven · Ode to Joy" data-desc="Rolling amber vineyards and cypress-lined ridges crowned by a warm hill town in late afternoon light.">
+            <img src="assets/img/world-golden-hills.webp" alt="Golden Hills sunlit countryside with hilltop towers" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Golden Hills</h3>
+              <p>Beethoven &middot; Ode to Joy</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View Still Shore" data-index="5" data-accent="rgba(182, 178, 196, 0.28)" data-title="Still Shore" data-piece="Satie · Gymnopédie No. 1" data-desc="Pale mist, classical columns, and cypress silhouettes mirrored cleanly across silver glass water as autumn leaves drift past.">
+            <img src="assets/img/world-still-shore.webp" alt="Still Shore misty island temple reflected in calm water" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Still Shore</h3>
+              <p>Satie &middot; Gymnopédie No. 1</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View River Evening" data-index="6" data-accent="rgba(240, 146, 108, 0.30)" data-title="River Evening" data-piece="Joplin · The Entertainer" data-desc="A timber bandstand strung with festoon bulbs as a glowing paddle steamer glides across dusk reflections.">
+            <img src="assets/img/world-river-evening.webp" alt="River Evening bandstand with festoon lights and paddle steamer" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>River Evening</h3>
+              <p>Joplin &middot; The Entertainer</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View Lily Pond" data-index="7" data-accent="rgba(96, 185, 138, 0.28)" data-title="Lily Pond" data-piece="Debussy · Arabesque No. 1" data-desc="An emerald footbridge framed by weeping willows and blooming water lilies drifting peacefully under a clear sky.">
+            <img src="assets/img/world-lily-pond.webp" alt="Lily Pond green arched bridge surrounded by water lilies and willows" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Lily Pond</h3>
+              <p>Debussy &middot; Arabesque No. 1</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View Winter Room" data-index="8" data-accent="rgba(160, 138, 208, 0.28)" data-title="Winter Room" data-piece="Saint-Saëns · Danse macabre" data-desc="Candlelit sills and velvet curtains looking out over a snow-blanketed village beneath softly falling twilight snow.">
+            <img src="assets/img/world-winter-room.webp" alt="Winter Room candlelit window looking onto a snowy mountain village" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Winter Room</h3>
+              <p>Saint-Saëns &middot; Danse macabre</p>
+            </div>
+          </article>
+
+          <article class="world-card" tabindex="0" role="button" aria-label="View The Detective's Office" data-index="9" data-accent="rgba(225, 78, 72, 0.28)" data-title="The Detective's Office" data-piece="Findon Software · Rain on Fifth Avenue" data-desc="A 1940s upper-floor room at midnight: neon signs bleeding across wet glass, rain streaks, and shadow play behind the blinds.">
+            <img src="assets/img/world-detective-office.webp" alt="The Detective's Office rainy midnight city with glowing red hotel neon" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>The Detective's Office</h3>
+              <p>Findon Software &middot; Rain on Fifth Avenue</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn at Your Own Pace -->
+    <section class="section learn-section" id="learn" aria-labelledby="learn-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="ornament" aria-hidden="true">
+            <span class="ornament-line left"></span>
+            <svg viewBox="0 0 18 18"><path d="M9 0 L11.5 6.5 L18 9 L11.5 11.5 L9 18 L6.5 11.5 L0 9 L6.5 6.5 Z" fill="#F1C57A" /></svg>
+            <span class="ornament-line right"></span>
+          </div>
+          <h2 class="section-title" id="learn-heading">Learn at Your Own Pace</h2>
+          <p class="section-subtitle">
+            Designed around the way real pianists actually improve—sound first, calm repetition, and honest musical feedback.
+          </p>
+        </div>
+
+        <div class="editorial-rows">
+          <article class="editorial-row">
+            <div class="editorial-media nl-frame">
+              <img
+                src="assets/img/screen-ode.webp"
+                alt="Noteluge Wait for Me practice mode on Ode to Joy showing left and right hand finger numbers"
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+            </div>
+            <div class="editorial-text">
+              <span class="editorial-kicker">Practice without pressure</span>
+              <h3>Wait for Me &amp; Smart Loops</h3>
+              <p>
+                Mark any bars to loop, slow the tempo down without shifting pitch, mute either hand, or switch on <strong>Wait for me</strong>—where the music pauses calmly until you find each note.
+              </p>
+              <div class="stat-chips">
+                <span class="stat-chip">Bar-level looping</span>
+                <span class="stat-chip">Pitch-pure slow motion</span>
+                <span class="stat-chip">Independent hand cues</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="editorial-row is-reversed">
+            <div class="editorial-media nl-frame">
+              <img
+                src="assets/img/screen-rag.webp"
+                alt="Noteluge Maple Leaf Rag sheet music showing inline marks on notes for timing and accuracy"
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+            </div>
+            <div class="editorial-text">
+              <span class="editorial-kicker">Clear, musical feedback</span>
+              <h3>Marks Right on the Page</h3>
+              <p>
+                As you finish a phrase, Noteluge annotates the score itself—highlighting right notes, early or late timing, and missed pitches so you know exactly which bar to revisit next.
+              </p>
+              <div class="stat-chips">
+                <span class="stat-chip">Bravura engraving</span>
+                <span class="stat-chip">Chord &amp; pedal aware</span>
+                <span class="stat-chip">Personal best history</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="editorial-row">
+            <div class="editorial-media nl-frame">
+              <img
+                src="assets/img/screen-prelude.webp"
+                alt="Bach Prelude in C played in Combined view inside the Morning Cloister world"
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+            </div>
+            <div class="editorial-text">
+              <span class="editorial-kicker">Repertoire &amp; courses</span>
+              <h3>50+ Pieces, 200+ Arrangements</h3>
+              <p>
+                Every classic—from <em>Moonlight Sonata</em> and <em>Clair de lune</em> to <em>Maple Leaf Rag</em>, <em>Swan Lake</em>, original miniatures, and 1940s noir sketches—offers stepped arrangements from first-evening beginner to full written score.
+              </p>
+              <p class="editorial-note">
+                Paired with <strong>8 progressive courses</strong>—<em>The Beginner Course</em>, <em>Playing Together</em>, <em>Patterns and Expression</em>, <em>Rhythm and Form</em>, <em>One Tune Many Ways</em>, <em>More Colours</em>, <em>Two Hands More Freedom</em>, and <em>Making It Your Own</em>—plus scales, triads, and Hanon studies.
+              </p>
+            </div>
+          </article>
+
+          <article class="editorial-row is-reversed">
+            <div class="editorial-media nl-frame">
+              <img
+                src="assets/img/screen-gymnopedie.webp"
+                alt="Satie Gymnopédie No. 1 played in Combined view against the misty Still Shore world"
+                loading="lazy"
+                width="1600"
+                height="900"
+              />
+            </div>
+            <div class="editorial-text">
+              <span class="editorial-kicker">Built for real instruments</span>
+              <h3>Your Piano, Unfiltered</h3>
+              <p>
+                Plug in any USB MIDI keyboard or digital piano for full 88-key range, velocity-sensitive dynamics, and sustain pedal tracking. Includes rich Salamander Grand Piano acoustics—and the entire library is yours outright with no subscription.
+              </p>
+              <div class="stat-chips">
+                <span class="stat-chip">Full 88-key A0–C8</span>
+                <span class="stat-chip">Velocity &amp; sustain pedal</span>
+                <span class="stat-chip">No subscription</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crescendrop Arcade Spotlight -->
+    <section class="section crescendo-section" id="crescendrop" aria-labelledby="crescendo-heading">
+      <div class="crescendo-aurora" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <div class="ornament" aria-hidden="true">
+            <span class="ornament-line left"></span>
+            <svg viewBox="0 0 18 18"><path d="M9 0 L11.5 6.5 L18 9 L11.5 11.5 L9 18 L6.5 11.5 L0 9 L6.5 6.5 Z" fill="#F1C57A" /></svg>
+            <span class="ornament-line right"></span>
+          </div>
+          <span class="editorial-kicker crescendo-kicker">Arcade Mode</span>
+          <h2 class="section-title" id="crescendo-heading">Crescendrop</h2>
+          <p class="section-subtitle">
+            Eight accelerating stages of freshly generated music over an erupting aurora volcano. Keep your streak alive to swell the flames and climb to a &times;4 multiplier.
+          </p>
+        </div>
+
+        <div class="crescendo-dials">
+          <div class="dial-card" aria-hidden="true">
+            <svg viewBox="0 0 140 140" class="dial-svg">
+              <circle cx="70" cy="70" r="60" fill="rgba(16, 6, 24, 0.55)" stroke="rgba(241, 197, 122, 0.25)" stroke-width="2" />
+              <circle cx="70" cy="70" r="60" fill="none" stroke="#F1C57A" stroke-width="3" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="78" class="dial-progress" data-target="78" transform="rotate(-90 70 70)" />
+              <text x="70" y="72" text-anchor="middle" class="dial-num" id="dial-combo-num">37</text>
+              <text x="70" y="96" text-anchor="middle" class="dial-label">COMBO</text>
+            </svg>
+          </div>
+
+          <div class="crescendo-toggle-wrap">
+            <div class="views-tabs crescendo-tabs" role="tablist" aria-label="Crescendrop view selector">
+              <button type="button" class="view-tab is-active" role="tab" aria-selected="true" data-crescendo="highway">
+                Arcade Highway
+              </button>
+              <button type="button" class="view-tab" role="tab" aria-selected="false" data-crescendo="combined">
+                Highway + Sheet Music
+              </button>
+            </div>
+          </div>
+
+          <div class="dial-card" aria-hidden="true">
+            <svg viewBox="0 0 140 140" class="dial-svg">
+              <circle cx="70" cy="70" r="60" fill="rgba(16, 6, 24, 0.55)" stroke="rgba(241, 197, 122, 0.25)" stroke-width="2" />
+              <circle cx="70" cy="70" r="60" fill="none" stroke="#FFEDC7" stroke-width="3" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="0" class="dial-progress" data-target="0" transform="rotate(-90 70 70)" />
+              <text x="70" y="76" text-anchor="middle" class="dial-num dial-mult">&times;4</text>
+              <text x="70" y="98" text-anchor="middle" class="dial-label">84 BPM</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="crescendo-frame nl-frame">
+          <div class="views-aspect">
+            <img
+              src="assets/img/screen-crescendrop.webp"
+              alt="Crescendrop arcade mode highway over a glowing volcanic island under magenta auroras"
+              class="crescendo-shot is-active"
+              data-crescendo-img="highway"
+              loading="lazy"
+              width="1600"
+              height="900"
+            />
+            <img
+              src="assets/img/screen-crescendrop-combined.webp"
+              alt="Crescendrop arcade mode with live sheet music notation above the receding volcanic highway"
+              class="crescendo-shot"
+              data-crescendo-img="combined"
+              loading="lazy"
+              width="1600"
+              height="900"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discord Community CTA -->
+    <section class="section community-section" id="community" aria-labelledby="community-heading">
+      <div class="container">
+        <div class="community-card nl-frame">
+          <div class="section-header community-header">
+            <div class="ornament" aria-hidden="true">
+              <span class="ornament-line left"></span>
+              <svg viewBox="0 0 18 18"><path d="M9 0 L11.5 6.5 L18 9 L11.5 11.5 L9 18 L6.5 11.5 L0 9 L6.5 6.5 Z" fill="#F1C57A" /></svg>
+              <span class="ornament-line right"></span>
+            </div>
+            <h2 class="section-title" id="community-heading">Pull Up a Stool</h2>
+            <p class="section-subtitle">
+              Join the Discord to follow development, request pieces for the library, and be first to hear when Noteluge opens its doors.
+            </p>
+          </div>
+
+          <!-- Permanent Discord server invite (also mirrored in CONFIG.DISCORD_INVITE_URL in app.js) -->
+          <div class="community-cta">
+            <div class="community-icon discord-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+            </div>
+            <p class="community-cta-note">
+              Share progress, suggest your favourite pieces, and chat with Findon Software while the game takes shape.
+            </p>
+            <a
+              href="https://discord.gg/YXevTfDMKB"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary nl-frame btn-discord"
+              id="discord-cta-btn"
+            >
+              Join the Discord Server
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-word footer-word">Noteluge</span>
+        <p class="footer-tagline">A piano, and somewhere beautiful to play it.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#trailer">Trailer</a>
+        <a href="#views">Three Views</a>
+        <a href="#worlds">Worlds</a>
+        <a href="#learn">Learn</a>
+        <a href="#crescendrop">Crescendrop</a>
+        <a href="#community">Community</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Findon Software. All imagery captured directly in Noteluge.</p>
+      <p class="footer-credits">
+        Fonts: Source Serif 4 &amp; Source Sans 3 (Adobe, SIL OFL 1.1) &middot; Bravura (Steinberg, SIL OFL 1.1) &middot;
+        Moon surface: NASA CGI Moon Kit (LRO)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Accessible Worlds Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog nl-frame">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close world preview">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous world">&#10094;</button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next world">&#10095;</button>
+      <div class="lightbox-media">
+        <img src="" alt="" id="lightbox-img" />
+      </div>
+      <div class="lightbox-caption">
+        <span class="lightbox-piece" id="lightbox-piece"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightweight GSAP 3 + ScrollTrigger via CDN (progressive enhancement) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
