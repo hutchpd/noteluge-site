@@ -1368,6 +1368,19 @@ input {
   margin: 0;
 }
 
+.footer-bottom a {
+  color: rgba(244, 235, 213, 0.72);
+  text-decoration: underline;
+  text-decoration-color: rgba(241, 197, 122, 0.45);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-bottom a:hover {
+  color: var(--gold-bright);
+  text-decoration-color: var(--gold-bright);
+}
+
 /* ==========================================================================
    Accessible Lightbox
    ========================================================================== */
