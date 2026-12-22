@@ -1,13 +1,11 @@
 /* ==========================================================================
    Noteluge: Official Website Interactive Engine
-   Vanilla ES6 JavaScript + optional GSAP 3 / ScrollTrigger enhancements
+   Vanilla ES6 JavaScript, with no libraries
    ========================================================================== */
 
 const CONFIG = {
   // YouTube video ID from https://youtu.be/MaG91CF5e4k
-  YOUTUBE_VIDEO_ID: "MaG91CF5e4k",
-  // Permanent Discord server invite
-  DISCORD_INVITE_URL: "https://discord.gg/YXevTfDMKB"
+  YOUTUBE_VIDEO_ID: "MaG91CF5e4k"
 };
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,7 +57,7 @@ function initHeader() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero Ambient Nocturne Canvas (Stars, Embers & Gentle Falling Notes)
+   2. Hero Ambient Nocturne Canvas (Stars, Embers & Gentle Falling Notes)
    -------------------------------------------------------------------------- */
 function initHeroCanvas() {
   const canvas = document.getElementById("hero-canvas");
@@ -220,59 +218,26 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 /* --------------------------------------------------------------------------
-   4. Responsive 16:9 YouTube Trailer Embed Handler
+   3. YouTube Trailer: loads only when Play is pressed
    -------------------------------------------------------------------------- */
 function initTrailer() {
   const stage = document.getElementById("video-stage");
   const playBtn = document.getElementById("trailer-play-btn");
   if (!stage || !playBtn) return;
 
-  const originalMarkup = stage.innerHTML;
-
-  function isConfigured(id) {
-    return typeof id === "string" && /^[a-zA-Z0-9_-]{11}$/.test(id.trim());
-  }
-
-  function bindPlay() {
-    const btn = stage.querySelector("#trailer-play-btn");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      if (isConfigured(CONFIG.YOUTUBE_VIDEO_ID)) {
-        const id = CONFIG.YOUTUBE_VIDEO_ID.trim();
-        stage.innerHTML = `<iframe
-          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0"
-          title="Noteluge Official Trailer"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>`;
-      } else {
-        stage.innerHTML = `
-          <div class="trailer-placeholder-overlay">
-            <span class="video-badge">Trailer Embed Ready</span>
-            <h3>Your 16:9 YouTube Trailer Goes Here</h3>
-            <p>
-              To display your trailer, open <code>app.js</code> and replace
-              <code>YOUR_YOUTUBE_VIDEO_ID</code> in <code>CONFIG.YOUTUBE_VIDEO_ID</code>
-              with your 11-character YouTube video ID.
-            </p>
-            <button type="button" class="btn btn-secondary btn-compact" id="trailer-reset-btn">
-              Return to Poster
-            </button>
-          </div>
-        `;
-        stage.querySelector("#trailer-reset-btn")?.addEventListener("click", () => {
-          stage.innerHTML = originalMarkup;
-          bindPlay();
-        });
-      }
-    });
-  }
-
-  bindPlay();
+  playBtn.addEventListener("click", () => {
+    const id = CONFIG.YOUTUBE_VIDEO_ID.trim();
+    stage.innerHTML = `<iframe
+      src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0"
+      title="Noteluge Official Trailer"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>`;
+  });
 }
 
 /* --------------------------------------------------------------------------
-   6. Three Views Switcher & Crescendrop View Switcher
+   4. Three Views Switcher & Crescendrop View Switcher
    -------------------------------------------------------------------------- */
 function initViewSwitchers() {
   const VIEW_COPY = {
@@ -356,7 +321,7 @@ function initViewSwitchers() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Worlds Gallery Ambient Aura, 3D Tilt & Accessible Lightbox
+   5. Worlds Gallery Ambient Aura, 3D Tilt & Accessible Lightbox
    -------------------------------------------------------------------------- */
 function initWorldsGallery() {
   const cards = Array.from(document.querySelectorAll(".world-card"));
@@ -379,8 +344,18 @@ function initWorldsGallery() {
     const card = cards[activeIdx];
     const img = card.querySelector("img");
     if (lbImg && img) {
-      lbImg.src = img.src;
+      // The card's own picture is already here: show it at once, and the large one when it has arrived
+      lbImg.src = img.currentSrc || img.src;
       lbImg.alt = img.alt;
+      const large = img.dataset.large;
+      if (large) {
+        const shown = activeIdx;
+        const loader = new Image();
+        loader.onload = () => {
+          if (activeIdx === shown && !lightbox.hidden) lbImg.src = large;
+        };
+        loader.src = large;
+      }
     }
     if (lbTitle) lbTitle.textContent = card.dataset.title || "";
     if (lbPiece) lbPiece.textContent = card.dataset.piece || "";
@@ -442,151 +417,103 @@ function initWorldsGallery() {
 }
 
 /* --------------------------------------------------------------------------
-   8. Discord Placeholder Handler
+   6. Motion: entrances, the hero's drift and the Crescendrop dials
+   The hero's own entrance is in the stylesheet, so it needs no script.
    -------------------------------------------------------------------------- */
-function initCommunityForms() {
-  const discordBtn = document.getElementById("discord-cta-btn");
-  const discordStatus = document.getElementById("discord-status");
+function revealOnScroll(elements, { trigger = null, margin = "-14%", stagger = 0, duration = 800 } = {}) {
+  if (!elements.length) return;
+  elements.forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.setProperty("--reveal-time", `${duration}ms`);
+    el.style.setProperty("--reveal-delay", `${i * stagger}ms`);
+  });
 
-  if (discordBtn) {
-    if (CONFIG.DISCORD_INVITE_URL) {
-      discordBtn.href = CONFIG.DISCORD_INVITE_URL;
-      discordBtn.target = "_blank";
-      discordBtn.rel = "noopener noreferrer";
-    } else {
-      discordBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        if (discordStatus) {
-          discordStatus.textContent = "Discord invite coming soon. Add your link to CONFIG.DISCORD_INVITE_URL in app.js.";
-          discordStatus.className = "form-status is-note";
-        }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      elements.forEach((el, i) => {
+        el.classList.add("is-shown");
+        // Afterwards the element is its ordinary self again, so its own hover transitions are not held up
+        window.setTimeout(() => {
+          el.classList.remove("reveal", "is-shown");
+          el.style.removeProperty("--reveal-time");
+          el.style.removeProperty("--reveal-delay");
+        }, duration + i * stagger + 100);
       });
-    }
-  }
+    },
+    { rootMargin: `0px 0px ${margin} 0px` }
+  );
+  observer.observe(trigger || elements[0]);
 }
 
-/* --------------------------------------------------------------------------
-   9. GSAP + ScrollTrigger Motion Choreography (Progressively Enhanced)
-   -------------------------------------------------------------------------- */
+function countUp(el, target, duration) {
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    el.textContent = String(Math.round(target * (1 - (1 - t) * (1 - t))));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function initMotion() {
-  if (prefersReducedMotion || !window.gsap) return;
-  const gsap = window.gsap;
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
 
-  if (window.ScrollTrigger) {
-    gsap.registerPlugin(window.ScrollTrigger);
-  }
-
-  // Hero entrance
-  const wavePath = document.getElementById("hero-wave-path");
-  if (wavePath && typeof wavePath.getTotalLength === "function") {
-    const len = wavePath.getTotalLength();
-    gsap.set(wavePath, { strokeDasharray: len, strokeDashoffset: len });
-    gsap.to(wavePath, { strokeDashoffset: 0, duration: 1.5, ease: "power2.out", delay: 0.25 });
-  }
-
-  gsap.from(".hero-eyebrow, .hero-title, .hero-tagline, .hero-pitch, .hero-cta-row", {
-    y: 26,
-    opacity: 0,
-    duration: 0.95,
-    ease: "power3.out",
-    stagger: 0.1,
-    clearProps: "transform,opacity"
-  });
-
-  // Hero parallax image drift on scroll
+  // Hero picture drifts down a little as the page scrolls past it
+  const hero = document.getElementById("hero");
   const heroBg = document.getElementById("hero-bg-img");
-  if (heroBg && window.ScrollTrigger) {
-    gsap.to(heroBg, {
-      yPercent: 14,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: true
-      }
-    });
-  }
-
-  if (!window.ScrollTrigger) return;
-
-  // Section header reveals
-  gsap.utils.toArray(".section-header").forEach((el) => {
-    gsap.from(el, {
-      y: 28,
-      opacity: 0,
-      duration: 0.8,
-      ease: "power2.out",
-      clearProps: "transform,opacity",
-      scrollTrigger: {
-        trigger: el,
-        start: "top 86%",
-        once: true
-      }
-    });
-  });
-
-  // Staggered world cards
-  gsap.from(".world-card", {
-    y: 26,
-    opacity: 0,
-    duration: 0.65,
-    stagger: 0.055,
-    ease: "power2.out",
-    clearProps: "transform,opacity",
-    scrollTrigger: {
-      trigger: "#worlds-grid",
-      start: "top 84%",
-      once: true
-    }
-  });
-
-  // Editorial feature rows
-  gsap.utils.toArray(".editorial-row").forEach((row) => {
-    gsap.from(row, {
-      y: 34,
-      opacity: 0,
-      duration: 0.85,
-      ease: "power2.out",
-      clearProps: "transform,opacity",
-      scrollTrigger: {
-        trigger: row,
-        start: "top 85%",
-        once: true
-      }
-    });
-  });
-
-  // Crescendrop dial ring & combo counter animation
-  const dials = document.querySelectorAll(".dial-progress");
-  const comboNum = document.getElementById("dial-combo-num");
-  if (dials.length) {
-    gsap.from(dials, {
-      strokeDashoffset: 377,
-      duration: 1.4,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".crescendo-dials",
-        start: "top 85%",
-        once: true
-      }
-    });
-  }
-  if (comboNum) {
-    const obj = { val: 0 };
-    gsap.to(obj, {
-      val: 37,
-      duration: 1.35,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".crescendo-dials",
-        start: "top 85%",
-        once: true
+  if (hero && heroBg) {
+    let queued = false;
+    const drift = () => {
+      queued = false;
+      const progress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, hero.offsetHeight)));
+      heroBg.style.translate = `0 ${(progress * 14).toFixed(2)}%`;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(drift);
+        }
       },
-      onUpdate: () => {
-        comboNum.textContent = String(Math.round(obj.val));
-      }
-    });
+      { passive: true }
+    );
+    drift();
+  }
+
+  // Section headers, feature rows and cards rise into view once
+  document.querySelectorAll(".section-header").forEach((el) => revealOnScroll([el]));
+  document.querySelectorAll(".editorial-row").forEach((el) => revealOnScroll([el], { margin: "-15%", duration: 850 }));
+  revealOnScroll(Array.from(document.querySelectorAll(".world-card")), {
+    trigger: document.getElementById("worlds-grid"),
+    margin: "-16%",
+    stagger: 55,
+    duration: 650
+  });
+  revealOnScroll(Array.from(document.querySelectorAll(".arcade-card")), {
+    trigger: document.querySelector(".arcade-grid"),
+    margin: "-12%",
+    stagger: 70,
+    duration: 650
+  });
+
+  // Crescendrop's dial rings fill and the combo counts up
+  const dials = document.querySelector(".crescendo-dials");
+  const comboNum = document.getElementById("dial-combo-num");
+  if (dials) {
+    dials.classList.add("is-waiting");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        dials.classList.remove("is-waiting");
+        if (comboNum) countUp(comboNum, 37, 1350);
+      },
+      { rootMargin: "0px 0px -15% 0px" }
+    );
+    observer.observe(dials);
   }
 }
 
@@ -599,6 +526,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initTrailer();
   initViewSwitchers();
   initWorldsGallery();
-  initCommunityForms();
   initMotion();
 });

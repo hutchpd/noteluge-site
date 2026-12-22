@@ -14,13 +14,20 @@
     content="Plug in a real piano, choose a piece you love, and play it somewhere beautiful."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/img/hero-jetty.webp" />
+  <meta property="og:url" content="https://noteluge.com/" />
+  <meta property="og:site_name" content="Noteluge" />
+  <meta property="og:image" content="https://noteluge.com/assets/img/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Noteluge: a grand piano on a moonlit jetty" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://noteluge.com/" />
   <meta name="theme-color" content="#040914" />
 
   <link rel="icon" type="image/svg+xml" href="assets/img/icon.svg" />
-  <link rel="preload" href="assets/fonts/SourceSerif4-Italic.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="preload" href="assets/fonts/SourceSerif4.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="preload" href="assets/fonts/SourceSans3.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/NLSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/NLSerif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/NLSans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -67,7 +74,7 @@
         <a href="#views" class="nav-link">Three Views</a>
         <a href="#worlds" class="nav-link">Worlds</a>
         <a href="#learn" class="nav-link">Learn</a>
-        <a href="#crescendrop" class="nav-link">Crescendrop</a>
+        <a href="#crescendrop" class="nav-link">Arcade</a>
         <a href="#community" class="nav-link">Community</a>
       </nav>
 
@@ -122,6 +129,7 @@
             </defs>
             <path
               id="hero-wave-path"
+              pathLength="1"
               d="M12 28 C120 12, 210 42, 320 26 C430 10, 520 38, 628 22"
               fill="none"
               stroke="url(#heroWaveGrad)"
@@ -201,7 +209,7 @@
                 </span>
               </button>
               <div class="video-caption-bar">
-                <span class="video-badge">Official Trailer &middot; 16:9</span>
+                <span class="video-badge">Official Trailer</span>
                 <span class="video-title-meta">Noteluge: Official Gameplay Reveal</span>
               </div>
             </div>
@@ -269,21 +277,6 @@
                 height="900"
               />
             </div>
-          </div>
-
-          <aside class="views-info-panel nl-frame">
-            <div class="views-glyph" id="view-glyph" aria-hidden="true">&#xE050;</div>
-            <h3 class="views-info-title" id="view-info-title">Combined View</h3>
-            <p class="views-info-copy" id="view-info-copy">
-              Read engraved notation above a streamlined lane of falling notes while both follow the exact same golden beat line. Fade out cues for either hand, or for specific bars, as your confidence grows.
-            </p>
-
-            <ul class="views-detail-list" id="view-detail-list">
-              <li>Instant visual bridge from falling bars to real staves</li>
-              <li>Optional finger numbers directly on cues and keys</li>
-              <li>Fade hints gradually to build genuine sight-reading</li>
-            </ul>
-
             <div class="hand-legend">
               <div class="hand-legend-row">
                 <span class="swatch swatch-left" aria-hidden="true"></span>
@@ -300,6 +293,20 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <aside class="views-info-panel nl-frame">
+            <div class="views-glyph" id="view-glyph" aria-hidden="true">&#xE050;</div>
+            <h3 class="views-info-title" id="view-info-title">Combined View</h3>
+            <p class="views-info-copy" id="view-info-copy">
+              Read engraved notation above a streamlined lane of falling notes while both follow the exact same golden beat line. Fade out cues for either hand, or for specific bars, as your confidence grows.
+            </p>
+
+            <ul class="views-detail-list" id="view-detail-list">
+              <li>Instant visual bridge from falling bars to real staves</li>
+              <li>Optional finger numbers directly on cues and keys</li>
+              <li>Fade hints gradually to build genuine sight-reading</li>
+            </ul>
           </aside>
         </div>
       </div>
@@ -322,8 +329,8 @@
         </div>
 
         <div class="worlds-grid" id="worlds-grid">
-          <article class="world-card" tabindex="0" role="button" aria-label="View Moonlit Lake" data-index="0" data-accent="rgba(96, 138, 224, 0.28)" data-title="Moonlit Lake" data-piece="Beethoven · Moonlight Sonata" data-desc="A quiet alpine jetty beneath a rising moon. Ripples widen with the triplets while warm lantern light glows across weathered timber.">
-            <img src="assets/img/world-moonlit-lake.webp" alt="Moonlit Lake scene with moon rising over alpine peaks" loading="lazy" width="624" height="351" />
+          <article class="world-card is-feature" tabindex="0" role="button" aria-label="View Moonlit Lake" data-index="0" data-accent="rgba(96, 138, 224, 0.28)" data-title="Moonlit Lake" data-piece="Beethoven · Moonlight Sonata" data-desc="A quiet alpine jetty beneath a rising moon. Ripples widen with the triplets while warm lantern light glows across weathered timber.">
+            <img src="assets/img/world-moonlit-lake.webp" srcset="assets/img/world-moonlit-lake.webp 624w, assets/img/world-moonlit-lake-large.webp 1600w" sizes="(min-width: 1101px) 600px, (min-width: 681px) calc(100vw - 48px), calc(100vw - 28px)" data-large="assets/img/world-moonlit-lake-large.webp" alt="Moonlit Lake scene with moon rising over alpine peaks" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>Moonlit Lake</h3>
               <p>Beethoven &middot; Moonlight Sonata</p>
@@ -331,23 +338,23 @@
           </article>
 
           <article class="world-card" tabindex="0" role="button" aria-label="View Rainy Lake" data-index="1" data-accent="rgba(110, 150, 175, 0.28)" data-title="Rainy Lake" data-piece="Chopin · Waltz Op. 64 No. 2" data-desc="Sheltered beneath timber eaves as silver rain falls over dark water and a hanging lantern reflects across wet floorboards.">
-            <img src="assets/img/world-rainy-lake.webp" alt="Rainy Lake covered shelter with falling rain and lantern reflections" loading="lazy" width="624" height="351" />
+            <img src="assets/img/world-rainy-lake.webp" srcset="assets/img/world-rainy-lake.webp 624w, assets/img/world-rainy-lake-large.webp 1600w" sizes="(min-width: 1101px) 292px, (min-width: 681px) 32vw, 48vw" data-large="assets/img/world-rainy-lake-large.webp" alt="Rainy Lake covered shelter with falling rain and lantern reflections" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>Rainy Lake</h3>
               <p>Chopin &middot; Waltz Op. 64 No. 2</p>
             </div>
           </article>
 
-          <article class="world-card" tabindex="0" role="button" aria-label="View Dawn Lake" data-index="2" data-accent="rgba(224, 148, 168, 0.28)" data-title="Dawn Lake" data-piece="Findon Software · First Light" data-desc="Rose-gold clouds lift over quiet pine shores as the first warm sunbeams shimmer down the centre of the lake.">
-            <img src="assets/img/world-dawn-lake.webp" alt="Dawn Lake scene with pink sunrise and jetty lantern" loading="lazy" width="624" height="351" />
+          <article class="world-card" tabindex="0" role="button" aria-label="View Dawn Lake" data-index="2" data-accent="rgba(224, 148, 168, 0.28)" data-title="Dawn Lake" data-piece="NoteLuge · First Light" data-desc="Rose-gold clouds lift over quiet pine shores as the first warm sunbeams shimmer down the centre of the lake.">
+            <img src="assets/img/world-dawn-lake.webp" srcset="assets/img/world-dawn-lake.webp 624w, assets/img/world-dawn-lake-large.webp 1600w" sizes="(min-width: 1101px) 292px, (min-width: 681px) 32vw, 48vw" data-large="assets/img/world-dawn-lake-large.webp" alt="Dawn Lake scene with pink sunrise and jetty lantern" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>Dawn Lake</h3>
-              <p>Findon Software &middot; First Light</p>
+              <p>NoteLuge &middot; First Light</p>
             </div>
           </article>
 
           <article class="world-card" tabindex="0" role="button" aria-label="View Morning Cloister" data-index="3" data-accent="rgba(225, 190, 130, 0.28)" data-title="Morning Cloister" data-piece="Bach · Prelude in C" data-desc="Sun-drenched stone arches overlooking a hillside town, casting long rhythmic shadows across terracotta flagstones.">
-            <img src="assets/img/world-morning-cloister.webp" alt="Morning Cloister stone arches overlooking sunlit hills" loading="lazy" width="624" height="351" />
+            <img src="assets/img/world-morning-cloister.webp" srcset="assets/img/world-morning-cloister.webp 624w, assets/img/world-morning-cloister-large.webp 1600w" sizes="(min-width: 1101px) 292px, (min-width: 681px) 32vw, 48vw" data-large="assets/img/world-morning-cloister-large.webp" alt="Morning Cloister stone arches overlooking sunlit hills" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>Morning Cloister</h3>
               <p>Bach &middot; Prelude in C</p>
@@ -355,31 +362,31 @@
           </article>
 
           <article class="world-card" tabindex="0" role="button" aria-label="View Golden Hills" data-index="4" data-accent="rgba(235, 168, 86, 0.30)" data-title="Golden Hills" data-piece="Beethoven · Ode to Joy" data-desc="Rolling amber vineyards and cypress-lined ridges crowned by a warm hill town in late afternoon light.">
-            <img src="assets/img/world-golden-hills.webp" alt="Golden Hills sunlit countryside with hilltop towers" loading="lazy" width="624" height="351" />
+            <img src="assets/img/world-golden-hills.webp" srcset="assets/img/world-golden-hills.webp 624w, assets/img/world-golden-hills-large.webp 1600w" sizes="(min-width: 1101px) 292px, (min-width: 681px) 32vw, 48vw" data-large="assets/img/world-golden-hills-large.webp" alt="Golden Hills sunlit countryside with hilltop towers" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>Golden Hills</h3>
               <p>Beethoven &middot; Ode to Joy</p>
             </div>
           </article>
 
-          <article class="world-card" tabindex="0" role="button" aria-label="View Still Shore" data-index="5" data-accent="rgba(182, 178, 196, 0.28)" data-title="Still Shore" data-piece="Satie · Gymnopédie No. 1" data-desc="Pale mist, classical columns, and cypress silhouettes mirrored cleanly across silver glass water as autumn leaves drift past.">
-            <img src="assets/img/world-still-shore.webp" alt="Still Shore misty island temple reflected in calm water" loading="lazy" width="624" height="351" />
-            <div class="world-overlay">
-              <h3>Still Shore</h3>
-              <p>Satie &middot; Gymnopédie No. 1</p>
-            </div>
-          </article>
-
-          <article class="world-card" tabindex="0" role="button" aria-label="View River Evening" data-index="6" data-accent="rgba(240, 146, 108, 0.30)" data-title="River Evening" data-piece="Joplin · The Entertainer" data-desc="A timber bandstand strung with festoon bulbs as a glowing paddle steamer glides across dusk reflections.">
-            <img src="assets/img/world-river-evening.webp" alt="River Evening bandstand with festoon lights and paddle steamer" loading="lazy" width="624" height="351" />
+          <article class="world-card is-feature is-second" tabindex="0" role="button" aria-label="View River Evening" data-index="5" data-accent="rgba(240, 146, 108, 0.30)" data-title="River Evening" data-piece="Joplin · The Entertainer" data-desc="A timber bandstand strung with festoon bulbs as a glowing paddle steamer glides across dusk reflections.">
+            <img src="assets/img/world-river-evening.webp" srcset="assets/img/world-river-evening.webp 624w, assets/img/world-river-evening-large.webp 1600w" sizes="(min-width: 1101px) 600px, (min-width: 681px) 32vw, calc(100vw - 28px)" data-large="assets/img/world-river-evening-large.webp" alt="River Evening bandstand with festoon lights and paddle steamer" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>River Evening</h3>
               <p>Joplin &middot; The Entertainer</p>
             </div>
           </article>
 
+          <article class="world-card" tabindex="0" role="button" aria-label="View Still Shore" data-index="6" data-accent="rgba(182, 178, 196, 0.28)" data-title="Still Shore" data-piece="Satie · Gymnopédie No. 1" data-desc="Pale mist, classical columns, and cypress silhouettes mirrored cleanly across silver glass water as autumn leaves drift past.">
+            <img src="assets/img/world-still-shore.webp" srcset="assets/img/world-still-shore.webp 624w, assets/img/world-still-shore-large.webp 1600w" sizes="(min-width: 1101px) 292px, (min-width: 681px) 32vw, 48vw" data-large="assets/img/world-still-shore-large.webp" alt="Still Shore misty island temple reflected in calm water" loading="lazy" width="624" height="351" />
+            <div class="world-overlay">
+              <h3>Still Shore</h3>
+              <p>Satie &middot; Gymnopédie No. 1</p>
+            </div>
+          </article>
+
           <article class="world-card" tabindex="0" role="button" aria-label="View Lily Pond" data-index="7" data-accent="rgba(96, 185, 138, 0.28)" data-title="Lily Pond" data-piece="Debussy · Arabesque No. 1" data-desc="An emerald footbridge framed by weeping willows and blooming water lilies drifting peacefully under a clear sky.">
-            <img src="assets/img/world-lily-pond.webp" alt="Lily Pond green arched bridge surrounded by water lilies and willows" loading="lazy" width="624" height="351" />
+            <img src="assets/img/world-lily-pond.webp" srcset="assets/img/world-lily-pond.webp 624w, assets/img/world-lily-pond-large.webp 1600w" sizes="(min-width: 1101px) 292px, (min-width: 681px) 32vw, 48vw" data-large="assets/img/world-lily-pond-large.webp" alt="Lily Pond green arched bridge surrounded by water lilies and willows" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>Lily Pond</h3>
               <p>Debussy &middot; Arabesque No. 1</p>
@@ -387,18 +394,18 @@
           </article>
 
           <article class="world-card" tabindex="0" role="button" aria-label="View Winter Room" data-index="8" data-accent="rgba(160, 138, 208, 0.28)" data-title="Winter Room" data-piece="Saint-Saëns · Danse macabre" data-desc="Candlelit sills and velvet curtains looking out over a snow-blanketed village beneath softly falling twilight snow.">
-            <img src="assets/img/world-winter-room.webp" alt="Winter Room candlelit window looking onto a snowy mountain village" loading="lazy" width="624" height="351" />
+            <img src="assets/img/world-winter-room.webp" srcset="assets/img/world-winter-room.webp 624w, assets/img/world-winter-room-large.webp 1600w" sizes="(min-width: 1101px) 292px, (min-width: 681px) 32vw, 48vw" data-large="assets/img/world-winter-room-large.webp" alt="Winter Room candlelit window looking onto a snowy mountain village" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>Winter Room</h3>
               <p>Saint-Saëns &middot; Danse macabre</p>
             </div>
           </article>
 
-          <article class="world-card" tabindex="0" role="button" aria-label="View The Detective's Office" data-index="9" data-accent="rgba(225, 78, 72, 0.28)" data-title="The Detective's Office" data-piece="Findon Software · Rain on Fifth Avenue" data-desc="A 1940s upper-floor room at midnight: neon signs bleeding across wet glass, rain streaks, and shadow play behind the blinds.">
-            <img src="assets/img/world-detective-office.webp" alt="The Detective's Office rainy midnight city with glowing red hotel neon" loading="lazy" width="624" height="351" />
+          <article class="world-card" tabindex="0" role="button" aria-label="View The Detective's Office" data-index="9" data-accent="rgba(225, 78, 72, 0.28)" data-title="The Detective's Office" data-piece="NoteLuge · Rain on Fifth Avenue" data-desc="A 1940s upper-floor room at midnight: neon signs bleeding across wet glass, rain streaks, and shadow play behind the blinds.">
+            <img src="assets/img/world-detective-office.webp" srcset="assets/img/world-detective-office.webp 624w, assets/img/world-detective-office-large.webp 1600w" sizes="(min-width: 1101px) 292px, (min-width: 681px) 32vw, 48vw" data-large="assets/img/world-detective-office-large.webp" alt="The Detective's Office rainy midnight city with glowing red hotel neon" loading="lazy" width="624" height="351" />
             <div class="world-overlay">
               <h3>The Detective's Office</h3>
-              <p>Findon Software &middot; Rain on Fifth Avenue</p>
+              <p>NoteLuge &middot; Rain on Fifth Avenue</p>
             </div>
           </article>
         </div>
@@ -481,12 +488,12 @@
             </div>
             <div class="editorial-text">
               <span class="editorial-kicker">Repertoire &amp; courses</span>
-              <h3>50+ Pieces, 200+ Arrangements</h3>
+              <h3>70+ Pieces, 270+ Arrangements</h3>
               <p>
-                Every classic, from <em>Moonlight Sonata</em> and <em>Clair de lune</em> to <em>Maple Leaf Rag</em>, <em>Swan Lake</em>, original miniatures, and 1940s noir sketches, offers stepped arrangements from first-evening beginner to full written score.
+                From <em>Moonlight Sonata</em>, <em>Clair de lune</em>, and <em>Canon in D</em> to <em>Maple Leaf Rag</em>, <em>Swan Lake</em>, Christmas carols, original miniatures, and 1940s noir sketches, every piece offers stepped arrangements from first-evening beginner to full written score.
               </p>
               <p class="editorial-note">
-                Paired with <strong>8 progressive courses</strong> (<em>The Beginner Course</em>, <em>Playing Together</em>, <em>Patterns and Expression</em>, <em>Rhythm and Form</em>, <em>One Tune Many Ways</em>, <em>More Colours</em>, <em>Two Hands More Freedom</em>, and <em>Making It Your Own</em>), plus scales, triads, and Hanon studies.
+                Paired with <strong>8 progressive courses</strong> (<em>The Beginner Course</em>, <em>Playing Together</em>, <em>Patterns and Expression</em>, <em>Rhythm and Form</em>, <em>One Tune Many Ways</em>, <em>More Colours</em>, <em>Two Hands More Freedom</em>, and <em>Making It Your Own</em>), a guided path through <em>F&uuml;r Elise</em>, plus scales, arpeggios, chords, and Hanon studies.
               </p>
             </div>
           </article>
@@ -528,7 +535,7 @@
             <svg viewBox="0 0 18 18"><path d="M9 0 L11.5 6.5 L18 9 L11.5 11.5 L9 18 L6.5 11.5 L0 9 L6.5 6.5 Z" fill="#F1C57A" /></svg>
             <span class="ornament-line right"></span>
           </div>
-          <span class="editorial-kicker crescendo-kicker">Arcade Mode</span>
+          <span class="editorial-kicker crescendo-kicker">In the Arcade</span>
           <h2 class="section-title" id="crescendo-heading">Crescendrop</h2>
           <p class="section-subtitle">
             Eight accelerating stages of freshly generated music over an erupting aurora volcano. Keep your streak alive to swell the flames and climb to a &times;4 multiplier.
@@ -588,10 +595,36 @@
             />
           </div>
         </div>
+
+        <div class="arcade-more">
+          <h3 class="arcade-more-title">Also in the Arcade</h3>
+          <div class="arcade-grid">
+            <article class="arcade-card">
+              <img src="assets/img/arcade-echo.webp" alt="Echo: the piano plays a note beneath the arches of the Morning Cloister" loading="lazy" width="960" height="540" />
+              <h4>Echo</h4>
+              <p>The piano plays a few notes. Play them back, and it adds one more. The third slip ends the round.</p>
+            </article>
+            <article class="arcade-card">
+              <img src="assets/img/arcade-note-rush.webp" alt="Note rush: a single note on the stave over the Dawn Lake" loading="lazy" width="960" height="540" />
+              <h4>Note Rush</h4>
+              <p>One note on the stave at a time. Find as many as you can in a minute.</p>
+            </article>
+            <article class="arcade-card">
+              <img src="assets/img/arcade-tempo-climb.webp" alt="Tempo climb: a C major scale with finger numbers at 48 beats a minute" loading="lazy" width="960" height="540" />
+              <h4>Tempo Climb</h4>
+              <p>A scale, an arpeggio, or a Hanon exercise that goes a little faster after every clean pass.</p>
+            </article>
+            <article class="arcade-card">
+              <img src="assets/img/arcade-just-play.webp" alt="Just play: free playing over the Moonlit Lake, with the chord named above" loading="lazy" width="960" height="540" />
+              <h4>Just Play</h4>
+              <p>Sit down in any of the places and play whatever comes. Nothing is asked and nothing is marked.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Discord Community CTA -->
+    <!-- Community: Discord, Mastodon and Bluesky -->
     <section class="section community-section" id="community" aria-labelledby="community-heading">
       <div class="container">
         <div class="community-card nl-frame">
@@ -607,7 +640,7 @@
             </p>
           </div>
 
-          <!-- Permanent Discord server invite (also mirrored in CONFIG.DISCORD_INVITE_URL in app.js) -->
+          <!-- Permanent Discord server invite -->
           <div class="community-cta">
             <div class="community-icon discord-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
@@ -626,6 +659,20 @@
             >
               Join the Discord Server
             </a>
+
+            <div class="community-social">
+              <p class="community-social-note">Not on Discord? Follow Findon Software for news of the game.</p>
+              <div class="community-social-links">
+                <a href="https://mastodon.social/@findonsoftware" target="_blank" rel="me noopener noreferrer" class="btn btn-secondary btn-compact btn-social">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.661 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.237 2.777 4.098 4.96 4.857 2.336.792 4.849.923 7.256.38.265-.061.527-.132.786-.213.585-.184 1.27-.39 1.774-.753a.057.057 0 0 0 .023-.043v-1.809a.052.052 0 0 0-.02-.041.053.053 0 0 0-.046-.01 20.282 20.282 0 0 1-4.709.545c-2.73 0-3.463-1.284-3.674-1.818a5.593 5.593 0 0 1-.319-1.433.053.053 0 0 1 .066-.054c1.517.363 3.072.546 4.632.546.376 0 .75 0 1.125-.01 1.57-.044 3.224-.124 4.768-.422.038-.008.077-.015.11-.024 2.435-.464 4.753-1.92 4.989-5.604.008-.145.03-1.52.03-1.67.002-.512.167-3.63-.024-5.545zm-3.748 9.195h-2.561V8.29c0-1.309-.55-1.976-1.67-1.976-1.23 0-1.846.79-1.846 2.35v3.403h-2.546V8.663c0-1.56-.617-2.35-1.848-2.35-1.112 0-1.668.668-1.67 1.977v6.218H4.822V8.102c0-1.31.337-2.35 1.011-3.12.696-.77 1.608-1.164 2.74-1.164 1.311 0 2.302.5 2.962 1.498l.638 1.06.638-1.06c.66-.999 1.65-1.498 2.96-1.498 1.13 0 2.043.395 2.74 1.164.675.77 1.012 1.81 1.012 3.12z"/></svg>
+                  Mastodon
+                </a>
+                <a href="https://bsky.app/profile/findonsoftware.bsky.social" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-compact btn-social">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg>
+                  Bluesky
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -645,17 +692,21 @@
         <a href="#views">Three Views</a>
         <a href="#worlds">Worlds</a>
         <a href="#learn">Learn</a>
-        <a href="#crescendrop">Crescendrop</a>
+        <a href="#crescendrop">Arcade</a>
         <a href="#community">Community</a>
         <a href="https://findonsoftware.com/Home/games/privacy-policy/index.html" target="_blank" rel="noopener noreferrer">Privacy</a>
         <a href="https://findonsoftware.com/" target="_blank" rel="noopener noreferrer">Findon Software</a>
+        <a href="https://mastodon.social/@findonsoftware" target="_blank" rel="me noopener noreferrer">Mastodon</a>
+        <a href="https://bsky.app/profile/findonsoftware.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
       </nav>
     </div>
 
     <div class="container footer-bottom">
       <p>&copy; 2026 <a href="https://findonsoftware.com/" target="_blank" rel="noopener noreferrer">Findon Software</a>. All imagery captured directly in Noteluge.</p>
       <p class="footer-credits">
-        Fonts: Source Serif 4 &amp; Source Sans 3 (Adobe, SIL OFL 1.1) &middot; Bravura (Steinberg, SIL OFL 1.1) &middot;
+        Fonts: subsets of Source Serif 4 &amp; Source Sans 3 (Adobe) and Bravura (Steinberg),
+        <a href="assets/fonts/licences/README.txt">SIL OFL 1.1</a> &middot;
+        Piano samples: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0) &middot;
         Moon surface: NASA CGI Moon Kit (LRO)
       </p>
     </div>
@@ -669,7 +720,7 @@
       <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous world">&#10094;</button>
       <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next world">&#10095;</button>
       <div class="lightbox-media">
-        <img src="" alt="" id="lightbox-img" />
+        <img alt="" id="lightbox-img" width="1600" height="900" />
       </div>
       <div class="lightbox-caption">
         <span class="lightbox-piece" id="lightbox-piece"></span>
@@ -679,9 +730,6 @@
     </div>
   </div>
 
-  <!-- Lightweight GSAP 3 + ScrollTrigger via CDN (progressive enhancement) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

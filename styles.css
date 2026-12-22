@@ -2,33 +2,34 @@
    Noteluge: Official Website Stylesheet
    ========================================================================== */
 
+/* Subsets of Source Serif 4, Source Sans 3 and Bravura: see assets/fonts/licences/README.txt */
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("assets/fonts/SourceSerif4.ttf") format("truetype");
-  font-weight: 200 900;
+  font-family: "NL Serif";
+  src: url("assets/fonts/NLSerif.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("assets/fonts/SourceSerif4-Italic.ttf") format("truetype");
-  font-weight: 200 900;
+  font-family: "NL Serif";
+  src: url("assets/fonts/NLSerif-Italic.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Sans 3";
-  src: url("assets/fonts/SourceSans3.ttf") format("truetype");
-  font-weight: 200 900;
+  font-family: "NL Sans";
+  src: url("assets/fonts/NLSans.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Bravura";
-  src: url("assets/fonts/Bravura.otf") format("opentype");
+  font-family: "NL Music";
+  src: url("assets/fonts/NLMusic.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -61,9 +62,9 @@
   --crescendo-magenta: #c93b9b;
 
   /* Typography */
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
-  --font-music: "Bravura", serif;
+  --font-serif: "NL Serif", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "NL Sans", "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-music: "NL Music", "Bravura", serif;
 
   /* Layout & Timing */
   --container-max: 1220px;
@@ -196,6 +197,20 @@ input {
 
 .nl-frame::after {
   bottom: -1px;
+}
+
+/* Entrances. app.js adds .reveal to what should rise into view, and .is-shown when it does. */
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.reveal.is-shown {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity var(--reveal-time, 800ms) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--reveal-delay, 0ms),
+    translate var(--reveal-time, 800ms) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--reveal-delay, 0ms);
 }
 
 /* Section Headers & Ornament (modeled on UI.ornament) */
@@ -581,6 +596,34 @@ input {
   gap: 16px;
 }
 
+/* The hero's words rise in one after another, and the line under the name draws itself */
+.hero-eyebrow,
+.hero-title,
+.hero-tagline,
+.hero-pitch,
+.hero-cta-row {
+  animation: heroRise 0.95s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+.hero-title { animation-delay: 0.1s; }
+.hero-tagline { animation-delay: 0.2s; }
+.hero-pitch { animation-delay: 0.3s; }
+.hero-cta-row { animation-delay: 0.4s; }
+
+@keyframes heroRise {
+  from { opacity: 0; translate: 0 26px; }
+}
+
+#hero-wave-path {
+  stroke-dasharray: 1;
+  animation: heroWaveDraw 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s both;
+}
+
+@keyframes heroWaveDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
 .hero-scroll-cue {
   position: absolute;
   bottom: 24px;
@@ -751,43 +794,6 @@ input {
   border: 0;
 }
 
-.trailer-placeholder-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 28px;
-  background: radial-gradient(circle at 50% 45%, rgba(16, 26, 48, 0.94), rgba(4, 9, 20, 0.97));
-  gap: 12px;
-}
-
-.trailer-placeholder-overlay h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 430;
-  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
-  color: var(--ivory);
-}
-
-.trailer-placeholder-overlay p {
-  margin: 0;
-  max-width: 520px;
-  color: var(--ivory-dim);
-  font-size: 0.98rem;
-}
-
-.trailer-placeholder-overlay code {
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(241, 197, 122, 0.14);
-  color: var(--gold-bright);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.88em;
-}
-
 /* ==========================================================================
    Three Views, One Musical Clock
    ========================================================================== */
@@ -852,6 +858,9 @@ input {
 .views-media-frame {
   padding: 8px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .views-aspect {
@@ -913,7 +922,7 @@ input {
 }
 
 .views-detail-list {
-  margin: 0 0 24px;
+  margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
@@ -939,10 +948,10 @@ input {
 }
 
 .hand-legend {
-  padding-top: 18px;
-  border-top: 1px solid rgba(244, 235, 213, 0.14);
+  padding: 16px 14px 10px;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 28px;
 }
 
 .hand-legend-row {
@@ -998,11 +1007,15 @@ input {
 .worlds-grid {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
   gap: 16px;
 }
 
 .world-card {
+  --world-title: 1.04rem;
+  --world-piece: 0.78rem;
+  --world-inset: 14px;
   position: relative;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-sm);
@@ -1013,6 +1026,20 @@ input {
   transform-style: preserve-3d;
   transition: transform 0.25s var(--ease-silk), border-color 0.25s ease, box-shadow 0.3s ease;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+
+/* Two worlds are shown large: the first on the left, the second lower down on the right */
+.world-card.is-feature {
+  --world-title: 1.55rem;
+  --world-piece: 0.94rem;
+  --world-inset: 22px;
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.world-card.is-feature.is-second {
+  grid-column: 3 / span 2;
 }
 
 .world-card img {
@@ -1032,9 +1059,9 @@ input {
 
 .world-overlay {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 12px;
+  left: var(--world-inset);
+  right: var(--world-inset);
+  bottom: calc(var(--world-inset) - 2px);
   z-index: 2;
 }
 
@@ -1042,14 +1069,14 @@ input {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 460;
-  font-size: 1.04rem;
+  font-size: var(--world-title);
   line-height: 1.2;
   color: var(--ivory);
 }
 
 .world-overlay p {
   margin: 3px 0 0;
-  font-size: 0.78rem;
+  font-size: var(--world-piece);
   color: rgba(241, 197, 122, 0.88);
   white-space: nowrap;
   overflow: hidden;
@@ -1233,6 +1260,14 @@ input {
   fill: var(--gold);
 }
 
+.dial-progress {
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.crescendo-dials.is-waiting .dial-progress {
+  stroke-dashoffset: 377;
+}
+
 .crescendo-tabs {
   margin-bottom: 0;
 }
@@ -1246,8 +1281,61 @@ input {
   box-shadow: 0 0 42px rgba(201, 59, 155, 0.2), 0 28px 68px rgba(0, 0, 0, 0.58);
 }
 
+.arcade-more {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(44px, 6vw, 76px);
+}
+
+.arcade-more-title {
+  margin: 0 0 24px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-weight: 430;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.18;
+  color: var(--ivory);
+}
+
+.arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.arcade-card {
+  padding: 6px 6px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(241, 197, 122, 0.3);
+  background: rgba(16, 6, 24, 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+}
+
+.arcade-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.arcade-card h4 {
+  margin: 14px 10px 4px;
+  font-family: var(--font-serif);
+  font-weight: 450;
+  font-size: 1.22rem;
+  line-height: 1.2;
+  color: var(--ivory);
+}
+
+.arcade-card p {
+  margin: 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ivory-dim);
+}
+
 /* ==========================================================================
-   Discord Community CTA
+   Community: Discord, Mastodon and Bluesky
    ========================================================================== */
 .community-card {
   max-width: 780px;
@@ -1295,19 +1383,34 @@ input {
   padding: 14px 30px;
 }
 
-.form-status {
-  margin: 12px 0 0 !important;
-  min-height: 1.4em;
-  font-size: 0.88rem !important;
-  color: var(--hand-left) !important;
+.community-social {
+  width: 100%;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(244, 235, 213, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
-.form-status.is-error {
-  color: var(--rose) !important;
+.community-social-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ivory-dim);
 }
 
-.form-status.is-note {
-  color: var(--gold-bright) !important;
+.community-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-social svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--gold);
 }
 
 /* ==========================================================================
@@ -1415,9 +1518,11 @@ input {
 
 .lightbox-media img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 10px;
+  background: #060b16;
 }
 
 .lightbox-caption {
@@ -1492,13 +1597,34 @@ input {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1180px) {
+  .views-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1100px) {
+  /* Three across: the first world as a banner over nine cards */
   .worlds-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .views-layout {
-    grid-template-columns: 1fr;
+  .world-card.is-feature {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 21 / 9;
+  }
+
+  .world-card.is-feature.is-second {
+    --world-title: 1.04rem;
+    --world-piece: 0.78rem;
+    --world-inset: 14px;
+    grid-column: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .arcade-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1567,6 +1693,28 @@ input {
   }
 }
 
+/* Tall, narrow screens: the hero's picture is far wider than they are, and its piano was cut off.
+   The words move up, and the picture sits at the foot of the hero from its right-hand side. */
+@media (max-width: 860px) and (orientation: portrait) {
+  .hero {
+    align-items: flex-start;
+    padding-top: calc(var(--header-h) + 34px);
+    padding-bottom: 250px;
+  }
+
+  .hero-bg-img {
+    inset: auto 0 0 0;
+    height: max(430px, 56.3vw);
+    object-position: 100% 50%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 32%);
+  }
+
+  .hero-vignette {
+    background: linear-gradient(180deg, rgba(4, 9, 20, 0) 0%, rgba(4, 9, 20, 0) 78%, var(--bg-night) 100%);
+  }
+}
+
 @media (max-width: 680px) {
   .container {
     width: calc(100% - 28px);
@@ -1611,9 +1759,37 @@ input {
     display: none;
   }
 
+  /* Two across: both large worlds as banners, the other eight in pairs */
   .worlds-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .world-card.is-feature,
+  .world-card.is-feature.is-second {
+    --world-title: 1.3rem;
+    --world-piece: 0.86rem;
+    --world-inset: 16px;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hand-legend {
+    grid-template-columns: 1fr;
+  }
+
+  .arcade-grid {
+    gap: 12px;
+  }
+
+  .arcade-card h4 {
+    margin: 12px 8px 4px;
+    font-size: 1.08rem;
+  }
+
+  .arcade-card p {
+    margin: 0 8px;
+    font-size: 0.86rem;
   }
 
   .lightbox-prev {
@@ -1635,8 +1811,10 @@ input {
 }
 
 @media (max-width: 460px) {
-  .worlds-grid {
-    grid-template-columns: 1fr;
+  .world-card:not(.is-feature) {
+    --world-title: 0.96rem;
+    --world-piece: 0.72rem;
+    --world-inset: 10px;
   }
 
   .hero-cta-row {
