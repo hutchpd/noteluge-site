@@ -4,8 +4,8 @@
    ========================================================================== */
 
 const CONFIG = {
-  // YouTube video ID from https://youtu.be/MaG91CF5e4k
-  YOUTUBE_VIDEO_ID: "MaG91CF5e4k"
+  // YouTube video ID from https://youtu.be/ZuFfXSkeuJQ
+  YOUTUBE_VIDEO_ID: "ZuFfXSkeuJQ"
 };
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
